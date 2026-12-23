@@ -1347,8 +1347,28 @@
         /* Certificates Grid (7 Credentials) */
         .certs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
             gap: 20px;
+            container-type: inline-size;
+        }
+
+        /* Center the unpaired certificate, keeping the regular card width. */
+        .certs-grid > .cert-card:last-child {
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: 100%;
+        }
+
+        @container (min-width: 620px) {
+            .certs-grid > .cert-card:last-child {
+                width: calc((100% - 20px) / 2);
+            }
+        }
+
+        @container (min-width: 940px) {
+            .certs-grid > .cert-card:last-child {
+                width: calc((100% - 40px) / 3);
+            }
         }
 
         .cert-card {
